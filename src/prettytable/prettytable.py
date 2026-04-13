@@ -2084,7 +2084,7 @@ class PrettyTable:
             return formatter(field, value)
         if isinstance(value, int) and field in self._int_format:
             return (f"%{self._int_format[field]}d") % value
-        elif isinstance(value, (int, float)) and field in self._float_format:
+        elif isinstance(value, float) and field in self._float_format:
             return (f"%{self._float_format[field]}f") % value
 
         formatter = self._custom_format.get(field, (lambda f, v: str(v)))
